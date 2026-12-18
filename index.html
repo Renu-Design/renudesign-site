@@ -1,321 +1,136 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="pill" data-motion>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Renu Design — Thoughtful Software for Everyday Life</title>
-  <meta name="description" content="Renu Design is a Toronto software studio building small, focused apps: Kanakku, Muster Hall, Heapr, Simple Tempo Metronome and doit.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
-  <style>
-    /* Palette 60/30/10: butter cream base, forest green structure, hot pink accent.
-       Hot pink is 2.7:1 on cream: use it for fills, marks and display-size type only. */
-    :root {
-      --cream: #F4EAD5;
-      --cream-2: #FAF4E6;
-      --cream-3: #EADFC4;
-      --forest: #1F3D2E;
-      --forest-2: #4D5E52;
-      --pink: #FF3EA5;
-      --line: #E0D2B2;
-      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Renu Design — Software with purpose</title>
+<meta name="description" content="Independent software company in Toronto building useful products, intelligent systems and autonomous AI.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta name="theme-color" content="#efe9e0"><meta property="og:type" content="website"><meta property="og:title" content="Renu Design"><meta property="og:description" content="Software with purpose. Independent software company in Canada."><meta property="og:image" content="https://renudesign.com/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://renudesign.com/"><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- <html lang="en" data-radius="sharp">; keep this <style> after the links: layout.css resets --ly-scale -->
+<style>
+:root {
+  --p-bg: #efe9e0; --p-surface: #e2d9cb; --p-ink: #22261f; --p-muted: #5a5c53;
+  --p-accent: #2e5b44; --p-accent-ink: #ffffff; --p-action: #2e5b44; --p-action-ink: #ffffff;
+  --p-inv-bg: #22261f; --p-inv-surface: #2e322a; --p-inv-ink: #efe9e0; --p-inv-muted: #a19e96;
+  --p-inv-accent: #efe9e0; --p-inv-accent-ink: #22261f; --p-inv-action: #efe9e0; --p-inv-action-ink: #22261f;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+</style>
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--cream);
-      color: var(--forest);
-      line-height: 1.6;
-    }
-
-    a { color: var(--forest); text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-    a:hover { color: var(--forest); text-decoration-color: var(--forest); }
-    :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
-    ::selection { background: var(--pink); color: var(--forest); }
-    h1, h2, h3, .nav-logo { font-family: var(--serif); }
-
-    /* Nav */
-    nav {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 1.5rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .nav-logo { white-space: nowrap; font-size: 1.5rem; font-weight: 700; color: var(--forest); text-decoration: none; letter-spacing: -0.01em; }
-    .nav-logo span { font-style: italic; font-weight: 600; }
-    .nav-logo::after { content: "\2726"; color: var(--pink); font-size: 0.8rem; margin-left: 4px; vertical-align: super; }
-    .nav-links { display: flex; gap: 1.5rem; font-size: 0.95rem; }
-    .nav-links a { color: var(--forest); text-decoration: none; font-weight: 500; }
-    .nav-links a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
-
-    /* Hero */
-    .hero { max-width: 900px; margin: 0 auto; padding: 4.5rem 2rem 4rem; }
-    .eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1.25rem; }
-    .hero h1 { font-size: 4rem; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 1.5rem; max-width: 720px; }
-    .hero h1 em { color: var(--pink); font-style: italic; font-weight: 600; }
-    .hero p { font-size: 1.15rem; color: var(--forest-2); max-width: 520px; margin-bottom: 2rem; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-    /* Buttons: pink fill is the primary action; forest outline everywhere else */
-    .btn {
-      display: inline-block; padding: 0.7rem 1.5rem; border-radius: 999px;
-      font-weight: 700; font-size: 1.2rem; text-decoration: none;
-      border: 2px solid var(--forest); color: var(--forest);
-      transition: background 0.15s, color 0.15s, transform 0.15s;
-    }
-    .btn:hover { background: var(--forest); color: var(--cream); text-decoration: none; }
-    .btn--pink { background: var(--pink); border-color: var(--pink); color: #fff; box-shadow: 0 6px 18px rgba(255, 62, 165, 0.3); }
-    .btn--pink:hover { background: var(--pink); color: #fff; transform: translateY(-1px); }
-
-    /* Sections */
-    section { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
-    .section-title { font-size: 2.25rem; font-weight: 700; margin-bottom: 1.75rem; letter-spacing: -0.02em; }
-    .section-title::after { content: " \2726"; color: var(--pink); font-size: 1.1rem; vertical-align: middle; }
-    .divider { border: none; border-top: 1px solid var(--line); max-width: 900px; margin: 0 auto; }
-
-    /* Product card */
-    .product-list { display: flex; flex-direction: column; gap: 1.25rem; }
-    .product-card {
-      background: var(--cream-2);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 2.25rem;
-      display: flex;
-      gap: 2.25rem;
-      align-items: flex-start;
-      scroll-margin-top: 1.5rem;
-      transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
-    }
-    .product-card:hover { border-color: var(--forest); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(31, 61, 46, 0.12); }
-    .product-card:target { box-shadow: 0 0 0 3px var(--pink); }
-    .product-icon {
-      width: 80px; height: 80px; border-radius: 20px; flex-shrink: 0;
-      background: var(--forest); color: var(--cream);
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--serif); font-size: 2.25rem; font-weight: 700;
-    }
-    .product-icon--img { background: none; overflow: hidden; }
-    .product-icon--img img { width: 100%; height: 100%; display: block; }
-    .product-info { flex: 1; }
-    .product-info h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.35rem; }
-    .product-platform {
-      display: inline-block; vertical-align: middle; margin-left: 0.5rem;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--forest); background: var(--cream-3); border-radius: 999px; padding: 0.2rem 0.7rem;
-    }
-    .product-info .product-tagline { color: var(--forest); font-weight: 700; margin-bottom: 0.4rem; }
-    .product-info p { color: var(--forest-2); margin-bottom: 1rem; }
-    .product-features { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; }
-    .product-features li { font-size: 0.95rem; color: var(--forest); padding-left: 1.2rem; position: relative; }
-    .product-features li::before { content: "\2713"; position: absolute; left: 0; color: var(--forest); font-weight: 700; }
-    .store-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
-    .store-link {
-      display: inline-block; padding: 0.5rem 1.25rem; border: 2px solid var(--forest); border-radius: 999px;
-      color: var(--forest); font-weight: 600; font-size: 0.95rem; text-decoration: none;
-      transition: background 0.15s, color 0.15s;
-    }
-    .store-link:hover { background: var(--forest); color: var(--cream); }
-
-    /* About: full-bleed forest band */
-    #about { background: var(--forest); color: var(--cream); box-shadow: 0 0 0 100vmax var(--forest); clip-path: inset(0 -100vmax); }
-    #about .section-title { color: var(--cream); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-    .about-card { background: rgba(244, 234, 213, 0.06); border: 1px solid rgba(244, 234, 213, 0.16); border-radius: 20px; padding: 1.75rem; }
-    .about-card h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
-    .about-card p { color: #D9D3BF; font-size: 0.95rem; }
-
-    /* Contact */
-    .contact-section { text-align: center; padding: 5rem 2rem; }
-    .contact-section .section-title { font-size: 2.75rem; }
-    .contact-section p { color: var(--forest-2); margin-bottom: 1.75rem; }
-
-    /* Footer: forest band */
-    .footer-band { background: var(--forest); color: var(--cream); }
-    footer {
-      max-width: 900px; margin: 0 auto; padding: 2rem;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.85rem; color: #D9D3BF;
-    }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { color: var(--cream); text-decoration: none; }
-    .footer-links a:hover { text-decoration: underline; text-decoration-color: var(--pink); }
-
-    @media (max-width: 640px) {
-      .hero { padding: 3rem 1.25rem 3rem; }
-      .hero h1 { font-size: 2.6rem; }
-      section { padding: 3rem 1.25rem; }
-      nav { padding: 1.25rem; }
-      .section-title { font-size: 1.85rem; }
-      .product-card { flex-direction: column; gap: 1.25rem; padding: 1.5rem; }
-      .product-features { grid-template-columns: 1fr; }
-      .about-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
-    }
-  </style>
-</head>
-<body>
-
-  <nav>
-    <a href="/" class="nav-logo">Renu <span>Design</span></a>
-    <div class="nav-links">
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-  <div class="hero">
-    <p class="eyebrow">Software studio &middot; Toronto</p>
-    <h1>Thoughtful software for <em>everyday</em> life.</h1>
-    <p>Renu Design is a software studio building small, focused apps for groups, classrooms, homes and makers. Each one does one job well.</p>
-    <div class="hero-ctas">
-      <a href="#products" class="btn btn--pink">See the products &rarr;</a>
-      <a href="#contact" class="btn">Get in touch</a>
+<link rel="stylesheet" href="assets/diagrams/diagram.css"><link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head><body>
+<!-- software; clay-pine, Plex, word, nav-mega, footer-dark, close-word, space, pill, arc; bg-halo and bg-field; word-highlight on about. Fixed headline per brief. -->
+<header class="nav"><div class="wrap nav__bar">
+<a class="skip-link" href="#top">Skip to content</a>
+<a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>Renu Design</a>
+<nav class="nav__links" aria-label="Main navigation">
+<div class="nav__item"><a class="nav__link" href="#products">Products</a></div>
+<div class="nav__item"><a class="nav__link" href="#systems">Systems</a></div>
+<div class="nav__item"><a class="nav__link" href="#research">Research</a></div>
+<div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+</nav><div class="nav__actions"><a class="btn btn--primary" href="#contact">Contact us</a></div>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div></header>
+<main id="top">
+<section class="hero hero--word bg-halo" data-enter aria-labelledby="hero-h"><div class="wrap"><div class="hero-text hero__in">
+<h1 id="hero-h">Software with <span class="headline-accent">purpose.</span></h1>
+<div class="grid hero__foot">
+  <div class="span-6">
+    <p class="hero__lead">An independent software company building useful products, intelligent systems and autonomous AI.</p>
+    <p class="hero-location">Based in Toronto, Canada</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#contact">Contact us</a>
+      <a class="link" href="#products">See products</a>
     </div>
   </div>
-
-  <hr class="divider">
-
-  <section id="products">
-    <h2 class="section-title">Our Products</h2>
-    <div class="product-list">
-    <article class="product-card" id="kanakku">
-      <div class="product-icon">K</div>
-      <div class="product-info">
-        <h3>Kanakku <span class="product-platform">Web</span></h3>
-        <p class="product-tagline">The money book for your group.</p>
-        <p>For whoever books the courts, buys the birdies and chases everyone at the end of the month. Kanakku keeps the accounts, so every balance is right and everyone can see why.</p>
-        <ul class="product-features">
-          <li>Type it in plain words: “4 birdies at 2.50”</li>
-          <li>Every change shown before it’s saved</li>
-          <li>Costs split fair to the cent</li>
-          <li>One share link, no app or sign-up for players</li>
-          <li>WhatsApp reminders in one tap</li>
-          <li>Season passes and drop-ins</li>
-        </ul>
-        <div class="store-links">
-          <a href="https://app.kanakku.workers.dev" class="store-link">Open Kanakku</a>
-        </div>
-      </div>
-    </article>
-    <article class="product-card" id="musterhall">
-      <div class="product-icon product-icon--img"><img src="/img/musterhall.svg" alt="Muster Hall logo" width="80" height="80"></div>
-      <div class="product-info">
-        <h3>Muster Hall <span class="product-platform">Web</span></h3>
-        <p class="product-tagline">Take the roll. Then teach.</p>
-        <p>Attendance for teachers and instructors. Open today’s class on your phone, tap through the names, tag who was late or forgot their gear, and get back to your students.</p>
-        <ul class="product-features">
-          <li>One-tap roll call on your phone</li>
-          <li>Tags and notes on every student</li>
-          <li>Belts, grades and levels</li>
-          <li>A weekly page that flags who’s slipping</li>
-          <li>Drop-ins and make-up classes</li>
-          <li>We set up your classes for you</li>
-        </ul>
-        <div class="store-links">
-          <a href="https://musterhall.app" class="store-link">Visit Muster Hall</a>
-        </div>
-      </div>
-    </article>
-    <article class="product-card" id="heapr">
-      <div class="product-icon product-icon--img"><img src="/img/heapr.png" alt="Heapr logo" width="80" height="80"></div>
-      <div class="product-info">
-        <h3>Heapr <span class="product-platform">iOS · Android</span></h3>
-        <p class="product-tagline">Know what you own and where it lives.</p>
-        <p>A home inventory app for tracking belongings across rooms, managing storage, or just knowing what you have.</p>
-        <ul class="product-features">
-          <li>Catalog items with photos</li>
-          <li>Organize by location</li>
-          <li>Custom categories and tags</li>
-          <li>Track item condition</li>
-          <li>Search across everything</li>
-          <li>iOS and Android</li>
-        </ul>
-      </div>
-    </article>
-    <article class="product-card" id="tempo">
-      <div class="product-icon">T</div>
-      <div class="product-info">
-        <h3>Simple Tempo Metronome <span class="product-platform">iOS</span></h3>
-        <p class="product-tagline">Keep perfect time, nothing else.</p>
-        <p>A distraction-free metronome for musicians, dancers, walkers and workouts. Just tap play and go.</p>
-        <ul class="product-features">
-          <li>Pendulum animated in sync with every beat</li>
-          <li>Drag to set 60–200 BPM</li>
-          <li>Four sounds, from wood block to boxing bell</li>
-          <li>Haptic beats</li>
-          <li>Saved presets with custom names</li>
-          <li>Collects no data</li>
-        </ul>
-        <div class="store-links">
-          <a href="https://apps.apple.com/ca/app/simple-tempo-metronome/id6757973064" class="store-link">Download on the App Store</a>
-        </div>
-      </div>
-    </article>
-    <article class="product-card" id="doit">
-      <div class="product-icon">d</div>
-      <div class="product-info">
-        <h3>doit <span class="product-platform">Terminal</span></h3>
-        <p class="product-tagline">Kanban for your terminal.</p>
-        <p>Your todos live in a single markdown file in a git repo you control. A keyboard-driven board renders it and commits every change. No database.</p>
-        <ul class="product-features">
-          <li>Kanban board in the terminal</li>
-          <li>Tasks stored as plain markdown</li>
-          <li>Every change committed to git</li>
-          <li>Push to any remote, when you want</li>
-          <li>Keyboard-driven</li>
-          <li>Open source, MIT licensed</li>
-        </ul>
-        <div class="store-links">
-          <a href="https://github.com/vj--/doit" class="store-link">View on GitHub</a>
-        </div>
-      </div>
-    </article>
+</div>
+</div></div></section>
+<section id="products" class="section products-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Our software products</h2>
+      <p>Focused software for groups, teachers, households, musicians and developers.</p>
     </div>
-  </section>
-
-  <section id="about">
-    <h2 class="section-title">About Renu Design</h2>
-    <div class="about-grid">
-      <div class="about-card">
-        <h3>Who we are</h3>
-        <p>Renu Design is an independent software studio. We design and develop mobile and web applications with a focus on clarity, reliability, and attention to detail.</p>
-      </div>
-      <div class="about-card">
-        <h3>Our approach</h3>
-        <p>We believe software should be straightforward and respectful of your time. We prioritize data privacy, clean interfaces, and features that solve real problems — no bloat, no dark patterns.</p>
-      </div>
-      <div class="about-card">
-        <h3>Technology</h3>
-        <p>We pick the right tool for each product: native Swift on iOS, cross-platform mobile where it fits, lightweight web apps on the edge, and Go for the terminal.</p>
-      </div>
-      <div class="about-card">
-        <h3>Based in</h3>
-        <p>Toronto, Canada. We operate remotely and serve users worldwide.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact-section">
-    <h2 class="section-title">Get in Touch</h2>
-    <p>Have a question, feedback, or partnership inquiry? We'd love to hear from you.</p>
-    <a href="mailto:vijay@renudesign.com" class="btn btn--pink">vijay@renudesign.com</a>
-  </section>
-
-  <div class="footer-band">
-  <footer>
-    <span>&copy; 2026 Renu - Dev &amp; Design Inc. All rights reserved.</span>
-    <div class="footer-links">
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="mailto:vijay@renudesign.com">Contact</a>
-    </div>
-  </footer>
+    <ul class="product-directory">
+      <li class="product-entry" id="kanakku">
+        <div class="product-name">
+          <h3>Kanakku</h3>
+          <p class="product-platform">Web</p>
+        </div>
+        <p class="product-description">Track group expenses, split costs to the cent and share balances with players. Record costs in plain words and send WhatsApp reminders.</p>
+        <a class="product-link" href="https://app.kanakku.workers.dev" aria-label="Open app – Kanakku">Open app <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="product-entry" id="musterhall">
+        <div class="product-name">
+          <h3>Muster Hall</h3>
+          <p class="product-platform">Web</p>
+        </div>
+        <p class="product-description">Take roll call on a phone, record student notes and levels, and review weekly attendance. Supports drop-ins and make-up classes.</p>
+        <a class="product-link" href="https://musterhall.app" aria-label="Visit site – Muster Hall">Visit site <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="product-entry" id="heapr">
+        <div class="product-name">
+          <h3>Heapr</h3>
+          <p class="product-platform">iOS and Android</p>
+        </div>
+        <p class="product-description">Catalog household belongings with photos. Organize items by location and category, track their condition and search the inventory.</p>
+        <a class="product-link" href="https://heapr.app" aria-label="Visit site – Heapr">Visit site <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="product-entry" id="tempo">
+        <div class="product-name">
+          <h3>Simple Tempo Metronome</h3>
+          <p class="product-platform">iPhone</p>
+        </div>
+        <p class="product-description">A metronome with a visual pendulum, four sounds, haptic beats and saved presets. It collects no data.</p>
+        <a class="product-link" href="https://apps.apple.com/ca/app/simple-tempo-metronome/id6757973064" aria-label="App Store – Simple Tempo Metronome">App Store <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="product-entry" id="doit">
+        <div class="product-name">
+          <h3>doit</h3>
+          <p class="product-platform">Terminal</p>
+        </div>
+        <p class="product-description">A keyboard-driven Kanban board for the terminal. Tasks live in a Markdown file in your Git repository, with each change committed to Git.</p>
+        <a class="product-link" href="https://github.com/vj--/doit" aria-label="GitHub – doit">GitHub <span aria-hidden="true">↗</span></a>
+      </li>
+    </ul>
   </div>
-
-</body>
-</html>
+</section>
+<section id="systems" class="section bg-field"><div class="wrap"><div class="section-head"><h2>Software systems</h2><p>We solve complex business problems through software engineering and applied AI.</p></div>
+<div class="grid grid--top system-content"><div class="span-6"><h3>Software architecture</h3><p>Design dependable systems with clear boundaries, sound data models and reliable execution.</p><h3>Business process automation</h3><p>Identify repetitive work and build software to handle it.</p><h3>AI applications</h3><p>Explore where AI can assist with business tasks and decisions.</p><div class="btn-row"><a class="link" href="#contact">Discuss a technical problem</a></div></div><div class="span-6 start-7 system-figure" aria-hidden="true"><div>Business process</div><span>↓</span><div>Software architecture</div><span>↓</span><div>Automation · Applied AI</div></div></div>
+</div></section>
+<section id="research" class="section"><div class="wrap"><div class="section-head"><h2>AI research</h2><p>Our active exploration of intelligent business systems.</p></div><div class="grid grid--top research-content"><div class="span-6"><ul class="rows"><li>Autonomous agents</li><li>Reliable execution</li><li>Context management</li><li>Failure recovery</li></ul></div><div class="span-6 start-7 research-copy"><h3>Agent execution</h3><p>How can an agent maintain context across tasks, recognize failures and recover safely? We explore these questions to understand the limits of autonomous execution.</p><p>These are research interests and experiments.</p><div class="panel research-diagram"><div class="dg" data-diagram><script type="application/json">{"layout": "lanes", "alt": "Research topics connect task context to execution, verification and recovery.", "input": {"label": "Task context"}, "core": {"label": "Agent"}, "lanes": [{"label": "Execute"}, {"label": "Verify"}, {"label": "Recover"}], "motion": {"pulse": "none"}}</script></div></div></div></div></div></section>
+<section id="about" class="section statement" data-moment="word-highlight"><div class="wrap"><h2>About</h2><p class="mo-wh__text">We are a founder-led software company in Toronto. We value simplicity, technical depth, reliability, privacy and <strong>ownership.</strong></p></div></section>
+<section id="contact" class="section"><div class="wrap"><div class="section-head"><h2>Contact</h2><p>Tell us about your product question, collaboration or technical problem.</p></div><div class="grid grid--top"><div class="span-6">
+<form class="form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+<input name="form-name" type="hidden" value="contact">
+<p hidden><label>Leave this field empty<input name="bot-field"></label></p>
+<div class="field"><label for="name">Name</label><input id="name" aria-describedby="name-error" name="name" autocomplete="name" maxlength="120" required><p class="field__error" id="name-error" hidden>Enter your name.</p></div>
+<div class="field"><label for="email">Email</label><input id="email" aria-describedby="email-error" name="email" type="email" autocomplete="email" maxlength="254" required><p class="field__error" id="email-error" hidden>Enter a valid email address.</p></div>
+<div class="field"><label for="message">Message</label><textarea id="message" aria-describedby="message-error" name="message" rows="4" maxlength="5000" required></textarea><p class="field__error" id="message-error" hidden>Enter your message.</p></div>
+<div class="btn-row"><button class="btn btn--primary" type="submit">Send message</button></div>
+<p class="form__status" data-form-status role="status"></p></form>
+</div><div class="span-6 start-7 contact-brand"><img src="mark.svg" alt="" width="180" height="180" data-source="client" data-subject="Renu Design mark"><h3>Renu Design</h3><p>Toronto, Canada</p><a class="link" href="mailto:vijay@renudesign.com">vijay@renudesign.com</a></div></div></div></section>
+</main>
+<footer class="footer closing ground-inverse"><div class="wrap"><div class="closing__cta close--word"><div class="section-head--split"><div><h2>Renu Design</h2><p class="t-lead">Independent software. Built in Canada.</p></div></div><p class="close__word" aria-hidden="true">Renu Design</p></div><div class="closing__links"><div class="grid"><div class="span-6"><a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>Renu Design</a></div><div class="span-6 start-7"><a class="link" href="#products">Products</a> · <a class="link" href="#contact">Contact</a> · <a class="link" href="/privacy.html">Privacy</a></div></div><div class="footer__legal"><span>© 2026 Renu - Dev &amp; Design Inc.</span></div></div></div></footer>
+<script type="module" src="assets/system.js"></script><script type="module" src="assets/motion/motion.js"></script><script type="module" src="assets/layout/layout.js"></script><script type="module" src="assets/diagrams/mount.js"></script>
+</body></html>
