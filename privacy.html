@@ -5,50 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Renu Design</title>
   <meta name="description" content="Privacy Policy for Renu Design and its products including Heapr.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
-  <style>
-    :root { --cream: #F4EAD5; --forest: #1F3D2E; --forest-2: #4D5E52; --pink: #FF3EA5; --line: #E0D2B2;
-            --serif: 'Fraunces', Georgia, 'Times New Roman', serif; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--cream); color: var(--forest); line-height: 1.7; }
-    a { color: var(--forest); text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-    a:hover { text-decoration-color: var(--forest); }
-    :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
-    ::selection { background: var(--pink); color: var(--forest); }
-    h1, h2, .nav-logo { font-family: var(--serif); }
-    nav { max-width: 900px; margin: 0 auto; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; }
-    .nav-logo { white-space: nowrap; font-size: 1.5rem; font-weight: 700; color: var(--forest); text-decoration: none; letter-spacing: -0.01em; }
-    .nav-logo span { font-style: italic; font-weight: 600; }
-    .nav-logo::after { content: "\2726"; color: var(--pink); font-size: 0.8rem; margin-left: 4px; vertical-align: super; }
-    .nav-links { display: flex; gap: 1.5rem; font-size: 0.95rem; }
-    .nav-links a { color: var(--forest); text-decoration: none; font-weight: 500; }
-    .nav-links a:hover { text-decoration: underline; text-decoration-color: var(--pink); }
-    .content { max-width: 700px; margin: 0 auto; padding: 3rem 2rem 4rem; }
-    h1 { font-size: 2.75rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; line-height: 1.1; }
-    .last-updated { color: var(--forest-2); font-size: 0.9rem; margin-bottom: 2.5rem; }
-    h2 { font-size: 1.45rem; font-weight: 700; margin-top: 2.25rem; margin-bottom: 0.75rem; }
-    p { margin-bottom: 1rem; color: var(--forest-2); }
-    ul { margin: 0 0 1rem 1.5rem; color: var(--forest-2); }
-    li { margin-bottom: 0.35rem; }
-    li::marker { color: var(--pink); }
-    strong { color: var(--forest); }
-    footer { background: var(--forest); color: #D9D3BF; padding: 2rem; text-align: center; font-size: 0.85rem; }
-    @media (max-width: 640px) { nav { padding: 1.25rem; } .content { padding: 2rem 1.25rem 3rem; } h1 { font-size: 2.2rem; } }
-  </style>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
 </head>
 <body>
-
-  <nav>
-    <a href="/" class="nav-logo">Renu <span>Design</span></a>
-    <div class="nav-links">
-      <a href="/">Home</a>
-      <a href="mailto:vijay@renudesign.com">Contact</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Renu Design home"><img class="brand-mark" src="/mark.svg" alt="" width="28" height="28"><span>Renu Design</span></a>
+      <nav class="main-nav" aria-label="Main navigation"><a href="/#products">Products</a><a href="/#systems">Systems</a><a href="/#research">Research</a><a href="/#about">About</a></nav>
     </div>
-  </nav>
-
-  <div class="content">
+  </header>
+  <main id="main" class="wrap legal-content">
     <h1>Privacy Policy</h1>
     <p class="last-updated">Last updated: June 5, 2026</p>
 
@@ -62,6 +30,9 @@
       <li><strong>Usage data</strong> — crash reports and basic analytics to improve the app (via Sentry)</li>
     </ul>
     <p>We do not collect your precise location, contacts, or any data unrelated to the app's core functionality.</p>
+
+    <h2>Website Contact Form</h2>
+    <p>If you send a message through the website, we receive your name, email address and message. Netlify processes the form submission so we can respond.</p>
 
     <h2>How We Use Your Information</h2>
     <p>We use your information to:</p>
@@ -98,12 +69,8 @@
 
     <h2>Contact Us</h2>
     <p>If you have questions about this privacy policy or your data, contact us at:</p>
-    <p><a href="mailto:vijay@renudesign.com">vijay@renudesign.com</a></p>
-  </div>
-
-  <footer>
-    &copy; 2026 Renu - Dev &amp; Design Inc. All rights reserved.
-  </footer>
-
+    <p><a href="mailto:info@renudesign.com">info@renudesign.com</a></p>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Renu - Dev &amp; Design Inc.</p><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/#contact">Contact</a></nav></div></footer>
 </body>
 </html>

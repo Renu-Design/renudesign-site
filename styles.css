@@ -1,0 +1,86 @@
+:root { --ink:#22261f; --paper:#efe9e0; --muted:#5a5c53; --line:#cfc7ba; --accent:#2e5b44; }
+.nav .mark { color:var(--ink); background-color:var(--ink); }
+.system-content,.research-content { margin-top:var(--s-6); }
+.system-content h3 { margin-top:var(--s-4); }
+.system-content p,.research-copy p { margin-top:var(--s-3); }
+.system-figure { display:grid; align-content:center; gap:1rem; min-height:360px; padding:2rem; border:1px solid var(--line); text-align:center; }
+.system-figure div { padding:1rem; border:1px solid var(--accent); background:var(--p-surface); }
+.system-figure span { color:var(--accent); }
+.research-content .rows li { font-size:var(--t-card); }
+.statement .mo-wh__text { margin-top:auto; margin-bottom:auto; font-size:clamp(2rem,4.8vw,5rem); line-height:1.1; letter-spacing:-.04em; }
+.form textarea { min-height:100px; }
+@media(max-width:639px) {
+  .system-figure { min-height:200px; padding:1rem; }
+  .statement .mo-wh__text { margin-top:var(--s-7); }
+}
+body:not(:has(.nav)) { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif; }
+.site-header,.site-footer { border-bottom:1px solid var(--line); }
+.site-header .wrap,.site-footer .wrap,.legal-content { width:min(100% - 48px,1200px); margin-inline:auto; }
+.header-inner,.footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; padding-block:18px; }
+.wordmark { display:inline-flex; align-items:center; gap:8px; font-size:20px; font-weight:600; text-decoration:none; color:var(--ink); }
+.main-nav,.site-footer nav { display:flex; flex-wrap:wrap; gap:20px; }
+.main-nav a,.site-footer a { color:var(--ink); }
+.legal-content { max-width:760px; padding-block:64px; }
+.legal-content h1 { font-size:clamp(36px,6vw,64px); line-height:1.1; letter-spacing:-.04em; }
+.legal-content h2 { margin-top:2rem; font-size:1.45rem; }
+.legal-content a { color:var(--accent); }
+.skip { position:absolute; top:0; transform:translateY(-150%); }
+.skip:focus { transform:none; }
+.headline-accent { color:var(--p-accent); }
+.close__word { overflow:visible; line-height:1; font-size:clamp(52px,12vw,180px); }
+.closing__cta,.closing__links,.closing__cta > * { min-width:0; max-width:100%; }
+.system-figure span { color:#22261f; background:#efe9e0; justify-self:center; padding:0 8px; }
+.research-diagram { height:260px; margin-top:var(--s-5); }
+.contact-brand { display:grid; justify-items:start; gap:12px; }
+.contact-brand img { display:block; margin-bottom:var(--s-5); }
+#contact .form textarea { min-height:170px; }
+@media(max-width:639px){
+ main > :is(section,.section),footer.closing {min-height:calc(var(--hm,var(--h,1))*100vh);}
+ .nav__actions { max-width:100%; }
+ .close__word { font-size:clamp(44px,12vw,80px); white-space:normal; }
+ .closing__links .grid { min-width:0; }
+ .research-diagram { height:200px; }
+ .contact-brand img { width:72px;height:72px; }
+}
+/* The directory keeps names, descriptions and destinations in distinct columns. */
+main > .products-section {
+  height: auto;
+  min-height: 100vh;
+}
+.product-directory {
+  list-style: none;
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.product-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(110px, 2fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.product-name h3 { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.25; margin: 0; }
+.product-platform { margin: .35rem 0 0; color: var(--muted); font-size: .8rem; }
+.product-description { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.product-link {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  white-space: nowrap;
+}
+.product-link:hover { color: var(--ink); }
+@media (max-width: 767px) {
+  main > .products-section { min-height: 0; }
+  .product-entry { grid-template-columns: 1fr; gap: .65rem; padding: 1.4rem 0; }
+  .product-link { justify-self: start; }
+}
+
+.hero-location { margin-top: .8rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
