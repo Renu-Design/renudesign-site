@@ -1,16 +1,11 @@
 :root { --ink:#22261f; --paper:#efe9e0; --muted:#5a5c53; --line:#cfc7ba; --accent:#2e5b44; }
 .nav .mark { color:var(--ink); background-color:var(--ink); }
-.system-content,.research-content { margin-top:var(--s-6); }
-.system-content h3 { margin-top:var(--s-4); }
-.system-content p,.research-copy p { margin-top:var(--s-3); }
-.system-figure { display:grid; align-content:center; gap:1rem; min-height:360px; padding:2rem; border:1px solid var(--line); text-align:center; }
-.system-figure div { padding:1rem; border:1px solid var(--accent); background:var(--p-surface); }
-.system-figure span { color:var(--accent); }
+.research-content { margin-top:var(--s-6); }
+.research-copy p { margin-top:var(--s-3); }
 .research-content .rows li { font-size:var(--t-card); }
 .statement .mo-wh__text { margin-top:auto; margin-bottom:auto; font-size:clamp(2rem,4.8vw,5rem); line-height:1.1; letter-spacing:-.04em; }
 .form textarea { min-height:100px; }
 @media(max-width:639px) {
-  .system-figure { min-height:200px; padding:1rem; }
   .statement .mo-wh__text { margin-top:var(--s-7); }
 }
 body:not(:has(.nav)) { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif; }
@@ -31,7 +26,6 @@ body:not(:has(.nav)) { margin:0; background:var(--paper); color:var(--ink); font
 .headline-accent { color:var(--p-accent); }
 .close__word { overflow:visible; line-height:1; font-size:clamp(52px,12vw,180px); }
 .closing__cta,.closing__links,.closing__cta > * { min-width:0; max-width:100%; }
-.system-figure span { color:#22261f; background:#efe9e0; justify-self:center; padding:0 8px; }
 .research-diagram { height:260px; margin-top:var(--s-5); }
 .contact-brand { display:grid; justify-items:start; gap:12px; }
 .contact-brand img { display:block; margin-bottom:var(--s-5); }
@@ -63,9 +57,9 @@ main > .products-section {
   padding: 1.25rem 0;
   border-bottom: 1px solid var(--line);
 }
-.product-name h3 { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.25; margin: 0; }
+.product-name h3 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.25; margin: 0; }
 .product-platform { margin: .35rem 0 0; color: var(--muted); font-size: .8rem; }
-.product-description { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.product-description { margin: 0; color: color-mix(in oklab, var(--ink) 40%, var(--muted)); font-size: 1rem; line-height: 1.5; }
 .product-link {
   justify-self: end;
   display: inline-flex;
@@ -86,3 +80,71 @@ main > .products-section {
 }
 
 .hero-location { margin-top: .8rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+
+/* Consulting capabilities and the selected engagement use the same open editorial grid. */
+main > :is(.consulting-section, .engagement-section) {
+  height: auto;
+  min-height: 100vh;
+}
+#systems.consulting-section { --g-screen: 100svh; }
+.consulting-grid,
+.engagement-grid {
+  align-items: start;
+  row-gap: var(--s-6);
+  margin-top: var(--s-6);
+}
+.consulting-intro h3,
+.engagement-overview h3,
+.engagement-contributions h3 {
+  font-size: var(--t-h3);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  margin-bottom: 1rem;
+}
+.consulting-intro p,
+.engagement-overview p,
+.capability-list dd {
+  color: var(--ink);
+  line-height: 1.55;
+}
+.consulting-intro .btn-row { margin-top: var(--s-5); }
+.consulting-intro .btn--primary { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+.capability-list { margin: 0; padding: 0; }
+.capability-list > div {
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
+}
+.capability-list > div:last-child { border-bottom: 1px solid var(--line); }
+.capability-list dt {
+  margin-bottom: .4rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 500;
+}
+.capability-list dd { margin: 0; }
+.engagement-heading p { color: var(--ink); }
+.engagement-overview h4 { margin: var(--s-6) 0 var(--s-3); font-size: 1rem; font-weight: 600; }
+.technical-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: .875rem;
+  color: var(--muted);
+}
+.technical-scope li { border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
+.contribution-list { list-style: none; margin: 0; padding: 0; }
+.contribution-list li {
+  padding: .8rem 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.55;
+}
+.contribution-list li:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 767px) {
+  main > :is(.consulting-section, .engagement-section) { min-height: 0; }
+  #systems.consulting-section { --g-screen: 0px; }
+  .consulting-intro .btn-row { align-items: flex-start; }
+  .consulting-intro .btn--primary { width: 100%; }
+}
