@@ -26,6 +26,8 @@ body:not(:has(.nav)) { margin:0; background:var(--paper); color:var(--ink); font
 .legal-content a { color:var(--accent); }
 .skip { position:absolute; top:0; transform:translateY(-150%); }
 .skip:focus { transform:none; }
+/* Keep the headline layout stable before, during and after the entrance. */
+.hero--word h1 { text-wrap: wrap; }
 .headline-accent { color:var(--p-accent); }
 .close__word { overflow:visible; line-height:1; font-size:clamp(52px,12vw,180px); }
 .closing__cta,.closing__links,.closing__cta > * { min-width:0; max-width:100%; }
